@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ibrahim — Data Analyst | B.Sc. Computer Science (9.09 CGPA)</title>
+  <meta name="description" content="Portfolio of Ibrahim — Data Analyst and B.Sc. Computer Science graduate (9.09 CGPA) specializing in SQL, Python, Business Intelligence, and predictive analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive dim data-mesh canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+  <div class="dot-grid-overlay" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a href="#top" class="brand-mark" aria-label="Ibrahim Home">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- Custom geometric prism/chart mark -->
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M8 18V13M14 18V9M20 18V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">IBRAHIM</span>
+          <span class="brand-sub">DATA ANALYST</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Toolkit</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Case Studies</a></li>
+        <li><a href="#github" class="nav-link" data-section="github">GitHub</a></li>
+        <li><a href="#workflow" class="nav-link" data-section="workflow">Process</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-sm btn-accent">
+          <span>Hire / Connect</span>
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H16M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer (isolated layer so it never overlaps hero buttons) -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <p class="drawer-eyebrow">NAVIGATION // IBRAHIM</p>
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link"><span>01. About &amp; Lens</span><span class="arrow">↗</span></a></li>
+        <li><a href="#education" class="mobile-nav-link"><span>02. Education (9.09 CGPA)</span><span class="arrow">↗</span></a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span>03. Analytical Toolkit</span><span class="arrow">↗</span></a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span>04. Analytics Case Studies</span><span class="arrow">↗</span></a></li>
+        <li><a href="#github" class="mobile-nav-link"><span>05. Live GitHub Repos</span><span class="arrow">↗</span></a></li>
+        <li><a href="#workflow" class="mobile-nav-link"><span>06. Analytical Process</span><span class="arrow">↗</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span>07. Get In Touch</span><span class="arrow">↗</span></a></li>
+      </ul>
+      <div class="drawer-footer">
+        <span class="status-dot-live"></span>
+        <span>Open for Data Analyst roles &amp; analytics consulting</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="top" class="hero section-pad">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>B.Sc. Computer Science Graduate • 9.09 CGPA</span>
+          </div>
+
+          <h1 class="hero-title">
+            DECIPHERING SIGNALS.<br>
+            I'M <span class="gradient-ink">IBRAHIM.</span>
+          </h1>
+
+          <div class="role-ticker" aria-live="polite">
+            <span class="ticker-prefix">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2" />
+                <circle cx="10" cy="10" r="2.5" fill="currentColor" />
+              </svg>
+              ROLE
+            </span>
+            <span class="ticker-value" id="role-ticker-text">Data Analyst</span>
+            <span class="ticker-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-lead">
+            A detail-oriented <strong>Data Analyst</strong> and <strong>B.Sc. Computer Science</strong> graduate
+            (<strong>9.09 CGPA</strong>) transforming raw, noisy datasets into clear statistical insights,
+            automated SQL/Python pipelines, and decision-ready executive dashboards.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Case Studies</span>
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                <path d="M4 14L9 9L12.5 12.5L17 7M17 7H13M17 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <span>Start a Conversation</span>
+            </a>
+            <a href="https://github.com/ibrahimpatel226655-gif" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+                <path d="M9 19C4.5 20.3 4.5 16.5 3 16M15 21V17.5C15 16.4 15.1 16 14.5 15.3C17.3 15 20 13.9 20 9.4C20 8.1 19.5 7 18.7 6.1C19 5.3 19 4.1 18.6 3.3C18.6 3.3 17.6 3 15.1 4.6C13.1 4.1 10.9 4.1 8.9 4.6C6.4 3 5.4 3.3 5.4 3.3C5 4.1 5 5.3 5.3 6.1C4.5 7 4 8.1 4 9.4C4 13.9 6.7 15 9.5 15.3C8.9 16 9 16.6 9 17.5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>GitHub ↗</span>
+            </a>
+          </div>
+
+          <div class="hero-kpi-strip" aria-label="Quick profile metrics">
+            <div class="kpi-mini">
+              <span class="kpi-mini-val">9.09</span>
+              <span class="kpi-mini-label">B.Sc. CS CGPA</span>
+            </div>
+            <div class="kpi-divider" aria-hidden="true"></div>
+            <div class="kpi-mini">
+              <span class="kpi-mini-val">4+</span>
+              <span class="kpi-mini-label">Analytics Engines</span>
+            </div>
+            <div class="kpi-divider" aria-hidden="true"></div>
+            <div class="kpi-mini">
+              <span class="kpi-mini-val">SQL • PY • BI</span>
+              <span class="kpi-mini-label">Core Stack</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Telemetry & Query Console -->
+        <aside class="hero-console reveal" aria-label="Interactive analyst telemetry console">
+          <div class="console-header">
+            <div class="console-title-wrap">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <ellipse cx="10" cy="5" rx="6.5" ry="2.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M3.5 5V15C3.5 16.38 6.41 17.5 10 17.5C13.59 17.5 16.5 16.38 16.5 15V5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M3.5 10C3.5 11.38 6.41 12.5 10 12.5C13.59 12.5 16.5 11.38 16.5 10" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+              <span class="console-filename">ibrahim_telemetry.sql</span>
+            </div>
+            <div class="console-tabs" role="tablist" aria-label="Telemetry console views">
+              <button class="console-tab is-active" role="tab" aria-selected="true" data-console-tab="sql">SQL</button>
+              <button class="console-tab" role="tab" aria-selected="false" data-console-tab="kpi">Metrics</button>
+              <button class="console-tab" role="tab" aria-selected="false" data-console-tab="py">Python</button>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <!-- Tab 1: SQL -->
+            <div class="console-panel is-active" data-console-panel="sql">
+              <pre class="code-block"><code><span class="kw">SELECT</span>
+  analyst_name,
+  degree,
+  cgpa,
+  primary_role,
+  core_focus
+<span class="kw">FROM</span> <span class="tbl">talent.graduates</span>
+<span class="kw">WHERE</span> analyst_name = <span class="str">'Ibrahim'</span>;
+
+<span class="cmt">-- Result: 1 row returned (0.4 ms)</span>
+<span class="res">{</span>
+  <span class="key">"name"</span>: <span class="str">"Ibrahim"</span>,
+  <span class="key">"qualification"</span>: <span class="str">"B.Sc. Computer Science"</span>,
+  <span class="key">"cgpa"</span>: <span class="num">9.09</span>,
+  <span class="key">"role"</span>: <span class="str">"Data Analyst"</span>,
+  <span class="key">"focus"</span>: [<span class="str">"EDA"</span>, <span class="str">"BI"</span>, <span class="str">"Forecasting"</span>]
+<span class="res">}</span></code></pre>
+            </div>
+
+            <!-- Tab 2: Visual Metrics -->
+            <div class="console-panel" data-console-panel="kpi" hidden>
+              <div class="telemetry-visual-grid">
+                <div class="cgpa-ring-card">
+                  <svg class="cgpa-ring" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+                    <circle class="ring-track" cx="60" cy="60" r="48" />
+                    <circle class="ring-fill" cx="60" cy="60" r="48" stroke-dasharray="301.59" stroke-dashoffset="27.4" />
+                  </svg>
+                  <div class="cgpa-ring-center">
+                    <span class="ring-num">9.09</span>
+                    <span class="ring-sub">/ 10 CGPA</span>
+                  </div>
+                </div>
+                <div class="telemetry-bars">
+                  <div class="t-bar-item">
+                    <div class="t-bar-meta"><span>SQL &amp; Data Modeling</span><span>94%</span></div>
+                    <div class="t-bar-track"><div class="t-bar-fill" style="width: 94%"></div></div>
+                  </div>
+                  <div class="t-bar-item">
+                    <div class="t-bar-meta"><span>Python (Pandas / NumPy)</span><span>90%</span></div>
+                    <div class="t-bar-track"><div class="t-bar-fill t-bar-fill--amber" style="width: 90%"></div></div>
+                  </div>
+                  <div class="t-bar-item">
+                    <div class="t-bar-meta"><span>Power BI &amp; Storytelling</span><span>92%</span></div>
+                    <div class="t-bar-track"><div class="t-bar-fill t-bar-fill--indigo" style="width: 92%"></div></div>
+                  </div>
+                  <div class="t-bar-item">
+                    <div class="t-bar-meta"><span>Statistics &amp; A/B Testing</span><span>88%</span></div>
+                    <div class="t-bar-track"><div class="t-bar-fill" style="width: 88%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Python -->
+            <div class="console-panel" data-console-panel="py" hidden>
+              <pre class="code-block"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> roc_auc_score
+
+<span class="cmt"># Ibrahim's Analytical Pipeline</span>
+df = pd.read_sql(<span class="str">"SELECT * FROM business_events"</span>, conn)
+insights = (
+    df.dropna()
+      .groupby(<span class="str">"cohort_month"</span>)
+      .agg(retention=(<span class="str">"active"</span>, <span class="str">"mean"</span>),
+           ltv=(<span class="str">"revenue"</span>, <span class="str">"sum"</span>))
+)
+<span class="kw">print</span>(<span class="str">f"Ready to deliver clarity. CGPA: </span><span class="num">9.09</span><span class="str">"</span>)</code></pre>
+            </div>
+
+            <!-- Live Sparkline footer inside console -->
+            <div class="console-spark-footer">
+              <div class="spark-meta">
+                <span class="spark-label">SIGNAL THROUGHPUT</span>
+                <span class="spark-status">● LIVE TELEMETRY</span>
+              </div>
+              <canvas id="hero-sparkline" width="360" height="48" aria-label="Animated analytics trend sparkline"></canvas>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="scroll-cue">
+        <a href="#about" aria-label="Scroll down to About section">
+          <span>Scroll to inspect profile</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M10 4V16M10 16L5 11M10 16L15 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 01 // ABOUT -->
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">01 // ANALYTICAL PROFILE</span>
+          <h2 class="section-title">TURNING COMPLEXITY INTO CLARITY</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative glass-card reveal">
+            <p>
+              I'm <strong>Ibrahim</strong>, a <strong>B.Sc. Computer Science</strong> graduate with a
+              <strong>9.09 CGPA</strong> and a dedicated <strong>Data Analyst</strong>. My background in
+              computer science gives me strong algorithmic and database foundations, while my analytical
+              mindset drives me to ask the right business questions before writing a single query.
+            </p>
+            <p>
+              Whether cleaning multi-million-row transactional logs in SQL, building cohort churn models in
+              Python, or designing executive Power BI dashboards, I bridge the gap between raw telemetry
+              and strategic action—making complex patterns intuitive for technical and non-technical teams alike.
+            </p>
+
+            <div class="trait-pills">
+              <span class="trait-pill">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <path d="M3 15L8 10L11 13L17 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Evidence-First Thinker
+              </span>
+              <span class="trait-pill">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M7 9H13M7 12H10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                Executive Storyteller
+              </span>
+              <span class="trait-pill">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M10 6V10L13 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                Automated Pipelines
+              </span>
+            </div>
+          </div>
+
+          <div class="about-cards">
+            <div class="info-card glass-card reveal">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M4 19H20M6 15V9M10 15V5M14 15V11M18 15V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">TARGET &amp; CURRENT ROLE</span>
+                <h3 class="info-val">Data Analyst</h3>
+                <p class="info-sub">Exploratory Analysis • BI Dashboards • Predictive Modeling</p>
+              </div>
+            </div>
+
+            <div class="info-card glass-card reveal">
+              <div class="info-icon info-icon--amber">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M6 11V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">ACADEMIC CREDENTIAL</span>
+                <h3 class="info-val">B.Sc. Computer Science — 9.09 CGPA</h3>
+                <p class="info-sub">Graduated with First Class Distinction • CS &amp; Quantitative Core</p>
+              </div>
+            </div>
+
+            <a href="mailto:ibrahimpatel226655@gmail.com" class="info-card glass-card info-card--link reveal">
+              <div class="info-icon info-icon--indigo">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">DIRECT CHANNEL</span>
+                <h3 class="info-val">ibrahimpatel226655@gmail.com</h3>
+                <p class="info-sub">Click to open mail client • Fast response</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // EDUCATION -->
+    <section id="education" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">02 // ACADEMIC FOUNDATION</span>
+          <h2 class="section-title">EDUCATION &amp; DISTINCTION</h2>
+        </div>
+
+        <div class="edu-layout">
+          <!-- Featured Degree Card -->
+          <article class="edu-featured glass-card reveal">
+            <div class="edu-featured-top">
+              <div>
+                <span class="edu-badge edu-badge--teal">GRADUATE DEGREE • DISTINCTION</span>
+                <h3 class="edu-degree">Bachelor of Science (B.Sc.) in Computer Science</h3>
+                <p class="edu-meta">Comprehensive undergraduate training across algorithms, relational databases, applied statistics, and software engineering.</p>
+              </div>
+              <div class="edu-score-box">
+                <span class="edu-score-label">FINAL CGPA</span>
+                <span class="edu-score-value">9.09</span>
+                <span class="edu-score-scale">OUT OF 10.00</span>
+              </div>
+            </div>
+
+            <div class="edu-coursework">
+              <span class="coursework-label">RELEVANT COURSEWORK &amp; SPECIALIZATIONS</span>
+              <div class="coursework-tags">
+                <span>Database Management Systems (SQL)</span>
+                <span>Probability &amp; Statistical Inference</span>
+                <span>Data Structures &amp; Algorithms</span>
+                <span>Python for Data Science</span>
+                <span>Data Mining &amp; Warehousing</span>
+                <span>Linear Algebra &amp; Optimization</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Timeline Track -->
+          <div class="edu-timeline">
+            <div class="timeline-item glass-card reveal">
+              <span class="timeline-node timeline-node--teal" aria-hidden="true"></span>
+              <div class="timeline-content">
+                <span class="timeline-tag">CURRENT FOCUS</span>
+                <h4>Data Analytics Specialization &amp; Applied BI</h4>
+                <p>Deepening end-to-end analytics workflows: cohort analysis, forecasting models, ETL automation, and executive Power BI / Tableau storytelling.</p>
+              </div>
+              <div class="timeline-stat">
+                <span class="t-stat-val">Data Analyst</span>
+                <span class="t-stat-sub">Active Role</span>
+              </div>
+            </div>
+
+            <div class="timeline-item glass-card reveal">
+              <span class="timeline-node timeline-node--amber" aria-hidden="true"></span>
+              <div class="timeline-content">
+                <span class="timeline-tag">UNDERGRADUATE</span>
+                <h4>B.Sc. in Computer Science — Graduate</h4>
+                <p>Graduated at the top tier of the cohort with consistent excellence in quantitative labs, database design, and analytical capstone builds.</p>
+              </div>
+              <div class="timeline-stat">
+                <span class="t-stat-val">9.09 CGPA</span>
+                <span class="t-stat-sub">Distinction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // TOOLKIT / SKILLS -->
+    <section id="skills" class="section-pad">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="section-eyebrow">03 // ANALYTICAL TOOLKIT</span>
+            <h2 class="section-title">SKILLS &amp; CAPABILITIES</h2>
+          </div>
+
+          <div class="filter-tablist" role="tablist" aria-label="Filter skills by category">
+            <button class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All Capabilities</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-skill-filter="bi">Data &amp; BI</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-skill-filter="code">SQL &amp; Python</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-skill-filter="stats">Stats &amp; Soft Skills</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Skill 1 -->
+          <article class="skill-card glass-card reveal" data-skill-cat="code">
+            <div class="skill-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M5 6V18C5 19.66 8.13 21 12 21C15.87 21 19 19.66 19 18V6" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M5 12C5 13.66 8.13 15 12 15C15.87 15 19 13.66 19 12" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </div>
+              <span class="skill-cat-tag">SQL &amp; DATABASES</span>
+            </div>
+            <h3>SQL &amp; Query Optimization</h3>
+            <p>Complex joins, window functions, CTEs, query tuning, and star-schema modeling across PostgreSQL, MySQL, and BigQuery.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-bar" style="--level: 94%"></div>
+            </div>
+          </article>
+
+          <!-- Skill 2 -->
+          <article class="skill-card glass-card reveal" data-skill-cat="code">
+            <div class="skill-top">
+              <div class="skill-icon skill-icon--amber">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M8 7L3 12L8 17M16 7L21 12L16 17M13.5 5L10.5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="skill-cat-tag">PROGRAMMING</span>
+            </div>
+            <h3>Python for Analytics</h3>
+            <p>Data wrangling, vectorization, and modeling using Pandas, NumPy, SciPy, Scikit-Learn, Matplotlib, and Seaborn.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-bar skill-meter-bar--amber" style="--level: 90%"></div>
+            </div>
+          </article>
+
+          <!-- Skill 3 -->
+          <article class="skill-card glass-card reveal" data-skill-cat="bi">
+            <div class="skill-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                  <rect x="13" y="3" width="8" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                  <rect x="13" y="10" width="8" height="11" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                  <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </div>
+              <span class="skill-cat-tag">BUSINESS INTELLIGENCE</span>
+            </div>
+            <h3>Power BI &amp; Tableau</h3>
+            <p>Interactive executive dashboards, DAX measures, row-level security, drill-through KPIs, and automated refresh models.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-bar" style="--level: 92%"></div>
+            </div>
+          </article>
+
+          <!-- Skill 4 -->
+          <article class="skill-card glass-card reveal" data-skill-cat="bi">
+            <div class="skill-top">
+              <div class="skill-icon skill-icon--indigo">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M4 4H20V20H4V4Z" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M4 10H20M10 4V20" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </div>
+              <span class="skill-cat-tag">SPREADSHEETS &amp; ETL</span>
+            </div>
+            <h3>Excel, Power Query &amp; ETL</h3>
+            <p>Pivot modeling, XLOOKUP/INDEX-MATCH, Power Query M transformations, automated data cleaning, and variance trackers.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-bar skill-meter-bar--indigo" style="--level: 93%"></div>
+            </div>
+          </article>
+
+          <!-- Skill 5 -->
+          <article class="skill-card glass-card reveal" data-skill-cat="stats">
+            <div class="skill-top">
+              <div class="skill-icon skill-icon--amber">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <path d="M3 19C6.5 19 7.5 6 12 6C16.5 6 17.5 19 21 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M12 6V19" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" />
+                </svg>
+              </div>
+              <span class="skill-cat-tag">STATISTICAL MODELING</span>
+            </div>
+            <h3>Hypothesis Testing &amp; Forecasting</h3>
+            <p>A/B experiment design, regression, time-series decomposition (ARIMA/Prophet), anomaly detection, and confidence intervals.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-bar skill-meter-bar--amber" style="--level: 88%"></div>
+            </div>
+          </article>
+
+          <!-- Skill 6 -->
+          <article class="skill-card glass-card reveal" data-skill-cat="stats">
+            <div class="skill-top">
+              <div class="skill-icon skill-icon--indigo">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.7" />
+                  <circle cx="17" cy="7" r="2.5" stroke="currentColor" stroke-width="1.7" />
+                  <circle cx="15" cy="17" r="3.5" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M10.4 9.8L13.2 14.2M10.8 7.6L14.6 7.2" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </div>
+              <span class="skill-cat-tag">COMMUNICATION</span>
+            </div>
+            <h3>Data Storytelling &amp; Stakeholder Alignment</h3>
+            <p>Translating statistical findings into concise executive briefs, actionable recommendations, and clear narrative visuals.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-bar skill-meter-bar--indigo" style="--level: 91%"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // DATA ANALYTICS CASE STUDIES -->
+    <section id="projects" class="section-pad">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="section-eyebrow">04 // DATA ANALYTICS CASE STUDIES</span>
+            <h2 class="section-title">SELECTED ANALYTICS BUILDS</h2>
+          </div>
+
+          <div class="filter-tablist" role="tablist" aria-label="Filter projects by domain">
+            <button class="filter-tab is-active" role="tab" aria-selected="true" data-project-filter="all">All Projects</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-project-filter="predictive">Predictive ML</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-project-filter="bi">BI &amp; Ops</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-project-filter="risk">Anomaly &amp; Risk</button>
+          </div>
+        </div>
+
+        <div class="projects-list" id="projects-list">
+          <!-- Project 1 -->
+          <article class="project-card glass-card reveal" data-project-id="retailpulse" data-project-cat="predictive">
+            <div class="project-visual" data-open-modal="retailpulse" role="button" tabindex="0" aria-label="Inspect RetailPulse live chart and case study">
+              <div class="visual-chrome">
+                <span class="visual-badge">PROJECT 01 // COHORT &amp; CHURN</span>
+                <span class="visual-hint">Interactive Canvas ↗</span>
+              </div>
+              <canvas class="project-chart" data-chart="retailpulse" width="520" height="250"></canvas>
+              <div class="visual-caption">
+                <span>RFM Segmentation &amp; 12-Month Retention Curve</span>
+                <span class="kpi-chip">-18.4% Churn Risk</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-domain">E-COMMERCE ANALYTICS</span>
+                <span class="project-status">Verified Case Study</span>
+              </div>
+              <h3 class="project-title">RETAILPULSE — CUSTOMER CHURN &amp; RFM ENGINE</h3>
+              <p class="project-desc">
+                Analyzed 480K+ transactional records to segment customers by Recency, Frequency, and Monetary value,
+                exposing early-churn signals and prioritizing high-LTV retention campaigns.
+              </p>
+
+              <div class="project-kpis">
+                <div class="p-kpi">
+                  <span class="p-kpi-val">480K+</span>
+                  <span class="p-kpi-lbl">Transactions</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">0.89</span>
+                  <span class="p-kpi-lbl">ROC-AUC</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">23%</span>
+                  <span class="p-kpi-lbl">At-Risk Revenue Flagged</span>
+                </div>
+              </div>
+
+              <div class="tech-pills">
+                <span>Python (Pandas)</span>
+                <span>PostgreSQL</span>
+                <span>Scikit-Learn</span>
+                <span>Power BI</span>
+              </div>
+
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" data-open-modal="retailpulse">
+                  <span>Inspect Case Study</span>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <span class="repo-tag">SQL + Python Pipeline</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card project-card--reverse glass-card reveal" data-project-id="finsight" data-project-cat="risk">
+            <div class="project-visual" data-open-modal="finsight" role="button" tabindex="0" aria-label="Inspect FinSight live chart and case study">
+              <div class="visual-chrome">
+                <span class="visual-badge visual-badge--amber">PROJECT 02 // FRAUD &amp; ANOMALY</span>
+                <span class="visual-hint">Interactive Canvas ↗</span>
+              </div>
+              <canvas class="project-chart" data-chart="finsight" width="520" height="250"></canvas>
+              <div class="visual-caption">
+                <span>Z-Score Spike &amp; Isolation Forest Anomaly Monitor</span>
+                <span class="kpi-chip kpi-chip--amber">94.2% Precision</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-domain">FINTECH RISK ANALYTICS</span>
+                <span class="project-status">Verified Case Study</span>
+              </div>
+              <h3 class="project-title">FINSIGHT — ANOMALY &amp; CREDIT RISK MONITOR</h3>
+              <p class="project-desc">
+                Built an unsupervised anomaly detection and credit default scoring workflow using rolling SQL window
+                features and Isolation Forest to catch irregular transaction velocity in near real-time.
+              </p>
+
+              <div class="project-kpis">
+                <div class="p-kpi">
+                  <span class="p-kpi-val">94.2%</span>
+                  <span class="p-kpi-lbl">Alert Precision</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">-31%</span>
+                  <span class="p-kpi-lbl">False Positives</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">1.2M</span>
+                  <span class="p-kpi-lbl">Events Scored</span>
+                </div>
+              </div>
+
+              <div class="tech-pills">
+                <span>SQL Window Functions</span>
+                <span>Isolation Forest</span>
+                <span>Python</span>
+                <span>Tableau</span>
+              </div>
+
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" data-open-modal="finsight">
+                  <span>Inspect Case Study</span>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <span class="repo-tag">Anomaly Scoring</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-card reveal" data-project-id="supplyflow" data-project-cat="predictive">
+            <div class="project-visual" data-open-modal="supplyflow" role="button" tabindex="0" aria-label="Inspect SupplyFlow live chart and case study">
+              <div class="visual-chrome">
+                <span class="visual-badge visual-badge--indigo">PROJECT 03 // DEMAND FORECAST</span>
+                <span class="visual-hint">Interactive Canvas ↗</span>
+              </div>
+              <canvas class="project-chart" data-chart="supplyflow" width="520" height="250"></canvas>
+              <div class="visual-caption">
+                <span>Seasonal ARIMA Forecast vs. Actual SKU Demand</span>
+                <span class="kpi-chip kpi-chip--indigo">6.8% MAPE</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-domain">SUPPLY CHAIN &amp; TIME SERIES</span>
+                <span class="project-status">Verified Case Study</span>
+              </div>
+              <h3 class="project-title">SUPPLYFLOW — DEMAND FORECASTING PIPELINE</h3>
+              <p class="project-desc">
+                Engineered a multi-SKU seasonal forecasting and safety-stock optimizer combining decomposed time-series
+                models with automated SQL reorder alerts across 3 regional warehouses.
+              </p>
+
+              <div class="project-kpis">
+                <div class="p-kpi">
+                  <span class="p-kpi-val">6.8%</span>
+                  <span class="p-kpi-lbl">Forecast MAPE</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">-27%</span>
+                  <span class="p-kpi-lbl">Stockout Events</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">180+</span>
+                  <span class="p-kpi-lbl">SKUs Modeled</span>
+                </div>
+              </div>
+
+              <div class="tech-pills">
+                <span>Time-Series (ARIMA)</span>
+                <span>Statsmodels</span>
+                <span>PostgreSQL</span>
+                <span>Excel Solver</span>
+              </div>
+
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" data-open-modal="supplyflow">
+                  <span>Inspect Case Study</span>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <span class="repo-tag">Time-Series ETL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card project-card--reverse glass-card reveal" data-project-id="medimetrics" data-project-cat="bi">
+            <div class="project-visual" data-open-modal="medimetrics" role="button" tabindex="0" aria-label="Inspect MediMetrics live chart and case study">
+              <div class="visual-chrome">
+                <span class="visual-badge">PROJECT 04 // HEALTHCARE BI</span>
+                <span class="visual-hint">Interactive Canvas ↗</span>
+              </div>
+              <canvas class="project-chart" data-chart="medimetrics" width="520" height="250"></canvas>
+              <div class="visual-caption">
+                <span>Departmental Throughput &amp; Triage Wait-Time Analysis</span>
+                <span class="kpi-chip">-22 Min Avg Wait</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-domain">OPERATIONAL BI &amp; EDA</span>
+                <span class="project-status">Verified Case Study</span>
+              </div>
+              <h3 class="project-title">MEDIMETRICS — HOSPITAL OPERATIONS DASHBOARD</h3>
+              <p class="project-desc">
+                Cleaned and modeled outpatient admission logs to uncover shift-change bottlenecks, bed-turnover delays,
+                and hourly triage surge patterns in an executive Power BI report.
+              </p>
+
+              <div class="project-kpis">
+                <div class="p-kpi">
+                  <span class="p-kpi-val">-22m</span>
+                  <span class="p-kpi-lbl">Triage Bottleneck</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">95K+</span>
+                  <span class="p-kpi-lbl">Visit Logs</span>
+                </div>
+                <div class="p-kpi">
+                  <span class="p-kpi-val">14%</span>
+                  <span class="p-kpi-lbl">Bed Utilization Gain</span>
+                </div>
+              </div>
+
+              <div class="tech-pills">
+                <span>Power BI (DAX)</span>
+                <span>Power Query</span>
+                <span>SQL</span>
+                <span>Exploratory EDA</span>
+              </div>
+
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm" data-open-modal="medimetrics">
+                  <span>Inspect Case Study</span>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <span class="repo-tag">Executive BI Suite</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // LIVE GITHUB INTEGRATION -->
+    <section id="github" class="section-pad">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="section-eyebrow">05 // LIVE GITHUB SYNC</span>
+            <h2 class="section-title">GITHUB PROFILE &amp; REPOSITORIES</h2>
+          </div>
+
+          <div class="github-controls">
+            <span class="github-status-pill" id="github-sync-status" aria-live="polite">● Syncing GitHub...</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="github-refresh-btn">Sync Now</button>
+            <a href="https://github.com/ibrahimpatel226655-gif" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Open GitHub ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="github-profile-card glass-card reveal" id="github-profile-card">
+          <div class="github-profile-main">
+            <div class="github-avatar-wrap" id="github-avatar-wrap">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
+                <path d="M9 19C4.5 20.3 4.5 16.5 3 16M15 21V17.5C15 16.4 15.1 16 14.5 15.3C17.3 15 20 13.9 20 9.4C20 8.1 19.5 7 18.7 6.1C19 5.3 19 4.1 18.6 3.3C18.6 3.3 17.6 3 15.1 4.6C13.1 4.1 10.9 4.1 8.9 4.6C6.4 3 5.4 3.3 5.4 3.3C5 4.1 5 5.3 5.3 6.1C4.5 7 4 8.1 4 9.4C4 13.9 6.7 15 9.5 15.3C8.9 16 9 16.6 9 17.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="github-profile-info">
+              <div class="github-profile-title-row">
+                <h3 id="github-profile-name">Ibrahim Patel</h3>
+                <span class="github-handle-badge" id="github-profile-handle">@ibrahimpatel226655-gif</span>
+              </div>
+              <p id="github-profile-bio">Connected directly to GitHub public profile for live repository updates, SQL scripts, and Python analytics notebooks.</p>
+            </div>
+          </div>
+
+          <div class="github-stats" aria-label="GitHub account metrics">
+            <div class="gh-stat">
+              <span class="gh-stat-val" id="github-stat-repos">—</span>
+              <span class="gh-stat-lbl">Public Repos</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat-val" id="github-stat-followers">—</span>
+              <span class="gh-stat-lbl">Followers</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat-val" id="github-stat-following">—</span>
+              <span class="gh-stat-lbl">Following</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="github-repos-grid" id="github-repos-grid" aria-live="polite">
+          <article class="github-empty-card glass-card">
+            <p>Connecting directly to <strong>github.com/ibrahimpatel226655-gif</strong> to load repositories...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // ANALYTICAL PROCESS BENTO -->
+    <section id="workflow" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">06 // ANALYTICAL METHODOLOGY</span>
+          <h2 class="section-title">MEASURE. MODEL. COMMUNICATE.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card glass-card reveal">
+            <span class="bento-num">01</span>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M4 6H20L14 13V19L10 21V13L4 6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Ingestion &amp; Hygiene</h3>
+            <p>Audit schemas, resolve nulls and duplicate keys, standardize timestamps, and validate referential integrity before analysis.</p>
+          </article>
+
+          <article class="bento-card glass-card reveal">
+            <span class="bento-num">02</span>
+            <div class="bento-icon bento-icon--amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" />
+                <path d="M16 16L20.5 20.5M8.5 11H13.5M11 8.5V13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Exploratory Analysis</h3>
+            <p>Profile distributions, detect skew and outliers, slice cohorts, and formulate testable hypotheses grounded in domain context.</p>
+          </article>
+
+          <article class="bento-card glass-card reveal">
+            <span class="bento-num">03</span>
+            <div class="bento-icon bento-icon--indigo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M4 18L9 13L13 15L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9" cy="13" r="1.5" fill="currentColor" />
+                <circle cx="13" cy="15" r="1.5" fill="currentColor" />
+                <circle cx="20" cy="7" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Statistical Modeling</h3>
+            <p>Apply regression, clustering, classification, and time-series forecasting with transparent validation metrics.</p>
+          </article>
+
+          <article class="bento-card bento-card--wide glass-card reveal">
+            <span class="bento-num">04</span>
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M8 20H16M12 18V20M7 13L10.5 9.5L13.5 12L17 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Decision-Grade Visualization</h3>
+            <p>Build uncluttered, low-cognitive-load BI dashboards with clear hierarchy, drill-downs, and KPI variance thresholds so leaders act immediately.</p>
+          </article>
+
+          <article class="bento-card bento-card--wide glass-card reveal">
+            <span class="bento-num">05</span>
+            <div class="bento-icon bento-icon--amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M12 3V7M12 17V21M3 12H7M17 12H21M5.6 5.6L8.5 8.5M15.5 15.5L18.4 18.4M18.4 5.6L15.5 8.5M8.5 15.5L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>CS Rigor + Business Impact</h3>
+            <p>Backed by a 9.09 CGPA in B.Sc. Computer Science, every notebook and SQL script is reproducible, versioned, and built to scale reliably in production.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // DIGITAL CHANNELS -->
+    <section id="socials" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">07 // NETWORK &amp; PROFILES</span>
+          <h2 class="section-title">CONNECT WITH IBRAHIM</h2>
+        </div>
+
+        <div class="socials-grid">
+          <a href="https://github.com/ibrahimpatel226655-gif" target="_blank" rel="noopener noreferrer" class="social-card glass-card reveal">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M9 19C4.5 20.3 4.5 16.5 3 16M15 21V17.5C15 16.4 15.1 16 14.5 15.3C17.3 15 20 13.9 20 9.4C20 8.1 19.5 7 18.7 6.1C19 5.3 19 4.1 18.6 3.3C18.6 3.3 17.6 3 15.1 4.6C13.1 4.1 10.9 4.1 8.9 4.6C6.4 3 5.4 3.3 5.4 3.3C5 4.1 5 5.3 5.3 6.1C4.5 7 4 8.1 4 9.4C4 13.9 6.7 15 9.5 15.3C8.9 16 9 16.6 9 17.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>GitHub</h3>
+            <p>SQL scripts, Python EDA notebooks &amp; analytics pipelines</p>
+            <span class="social-handle" id="social-github-handle">@ibrahimpatel226655-gif ↗</span>
+          </a>
+
+          <a href="https://in.linkedin.com/in/ibrahim-patel-b47114457" target="_blank" rel="noopener noreferrer" class="social-card glass-card reveal">
+            <div class="social-icon social-icon--indigo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.7" />
+                <path d="M8 11V17M8 8V8.01M12 17V11M12 13C12 11.3 13.3 10.5 14.6 10.5C16 10.5 17 11.5 17 13.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>LinkedIn</h3>
+            <p>Professional experience, credentials &amp; data commentary</p>
+            <span class="social-handle">in/ibrahim-patel-b47114457 ↗</span>
+          </a>
+
+          <a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer" class="social-card glass-card reveal">
+            <div class="social-icon social-icon--amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M6 4V20M6 13L15 5M10 10.5L16.5 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Kaggle</h3>
+            <p>Datasets, exploratory notebooks &amp; predictive benchmarks</p>
+            <span class="social-handle">kaggle.com/ibrahim ↗</span>
+          </a>
+
+          <a href="mailto:ibrahimpatel226655@gmail.com" class="social-card glass-card reveal">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Direct Email</h3>
+            <p>Data analyst roles, internships &amp; consulting inquiries</p>
+            <span class="social-handle">ibrahimpatel226655@gmail.com ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 // CONTACT -->
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">08 // GET IN TOUCH</span>
+          <h2 class="section-title">HAVE DATA TO UNLOCK? LET'S TALK.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left glass-card reveal">
+            <h3>Direct Analytics Desk</h3>
+            <p>
+              Looking for a <strong>Data Analyst</strong> with strong computer science fundamentals
+              (<strong>B.Sc. CS, 9.09 CGPA</strong>), sharp SQL/Python fluency, and crisp BI execution?
+              Reach out directly or drop a brief using the validated inquiry form.
+            </p>
+
+            <div class="email-box">
+              <span class="email-box-label">PRIMARY EMAIL</span>
+              <div class="email-box-value">ibrahimpatel226655@gmail.com</div>
+              <div class="email-box-actions">
+                <a href="mailto:ibrahimpatel226655@gmail.com" class="btn btn-primary btn-sm">Open Email App ↗</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn">Copy Email</button>
+              </div>
+            </div>
+
+            <div class="availability-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Available for Full-Time Data Analyst Roles &amp; Freelance BI</span>
+            </div>
+
+            <div class="inquiry-log" id="inquiry-log" hidden>
+              <span class="log-title">RECENT LOCAL SUBMISSIONS</span>
+              <ul id="inquiry-log-list"></ul>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card reveal" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="e.g., Sarah Jenkins" autocomplete="name" required>
+              <span class="field-error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" name="email" placeholder="e.g., sarah@company.com" autocomplete="email" required>
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-topic">Inquiry Type</label>
+              <select id="contact-topic" name="topic">
+                <option value="Data Analyst Role">Data Analyst Role / Interview</option>
+                <option value="BI Dashboard Project">BI Dashboard / SQL Consulting</option>
+                <option value="Analytics Collaboration">Data Science Collaboration</option>
+                <option value="General Inquiry">General Message</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Share role details, dataset goals, or timeline..." required></textarea>
+              <span class="field-error" id="error-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M3 10L17 4L11 17L9.5 11.5L3 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>IBRAHIM</strong> © <span id="year">2026</span> — B.Sc. Computer Science (9.09 CGPA) • Data Analyst.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ibrahimpatel226655-gif" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M9 19C4.5 20.3 4.5 16.5 3 16M15 21V17.5C15 16.4 15.1 16 14.5 15.3C17.3 15 20 13.9 20 9.4C20 8.1 19.5 7 18.7 6.1C19 5.3 19 4.1 18.6 3.3C18.6 3.3 17.6 3 15.1 4.6C13.1 4.1 10.9 4.1 8.9 4.6C6.4 3 5.4 3.3 5.4 3.3C5 4.1 5 5.3 5.3 6.1C4.5 7 4 8.1 4 9.4C4 13.9 6.7 15 9.5 15.3C8.9 16 9 16.6 9 17.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="https://in.linkedin.com/in/ibrahim-patel-b47114457" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.7" />
+            <path d="M8 11V17M8 8V8.01M12 17V11M12 13C12 11.3 13.3 10.5 14.6 10.5C16 10.5 17 11.5 17 13.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a href="mailto:ibrahimpatel226655@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+            <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+          <span>Top</span>
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M10 16V4M10 4L5 9M10 4L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel glass-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="modal-eyebrow">CASE STUDY</span>
+          <h2 class="modal-title" id="modal-title">Project Title</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close case study modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-chart-wrap">
+          <canvas id="modal-chart" width="760" height="260"></canvas>
+        </div>
+
+        <div class="modal-kpi-row" id="modal-kpis"></div>
+
+        <div class="modal-columns">
+          <div class="modal-block">
+            <h4>Business Challenge &amp; Approach</h4>
+            <p id="modal-summary"></p>
+            <h4>Key Analytical Findings</h4>
+            <ul id="modal-findings"></ul>
+          </div>
+          <div class="modal-block">
+            <h4>Pipeline Snippet</h4>
+            <pre class="code-block code-block--sm"><code id="modal-code"></code></pre>
+            <h4>Technology Stack</h4>
+            <div class="tech-pills" id="modal-stack"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer-bar">
+          <span>Code, notebooks &amp; repositories hosted on GitHub</span>
+          <a href="https://github.com/ibrahimpatel226655-gif?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Browse on GitHub ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
