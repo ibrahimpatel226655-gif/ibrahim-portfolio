@@ -1975,10 +1975,42 @@ body {
   min-height: 16px;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .form-status {
   margin-top: 12px;
   font-size: 0.88rem;
+  line-height: 1.5;
   color: #9dd9d2;
+}
+
+.form-status.is-info {
+  color: var(--text-secondary);
+}
+
+.form-status.is-success {
+  color: #9dd9d2;
+}
+
+.form-status.is-warning {
+  color: #e2be8a;
+}
+
+.form-status.is-error {
+  color: var(--danger-dim);
 }
 
 /* ============================================================

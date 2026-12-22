@@ -7,6 +7,7 @@
   'use strict';
 
   const EMAIL_ADDRESS = 'ibrahimpatel226655@gmail.com';
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL_ADDRESS}`;
   const GITHUB_USERNAME = 'ibrahimpatel226655-gif';
   const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
@@ -1080,7 +1081,18 @@ Wait Variance vs Target =
     renderLog();
 
     if (!form) return;
-    form.addEventListener('submit', (e) => {
+    const submitBtn = document.getElementById('contact-submit-btn');
+    const submitLabel = document.getElementById('contact-submit-label');
+    const honeyInput = form.querySelector('input[name="_honey"]');
+
+    const setStatus = (message, tone = '') => {
+      if (!statusEl) return;
+      statusEl.className = 'form-status';
+      if (tone) statusEl.classList.add(`is-${tone}`);
+      statusEl.textContent = message;
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let valid = true;
 
@@ -1098,6 +1110,7 @@ Wait Variance vs Target =
 
       const nameVal = nameInput.value.trim();
       const emailVal = emailInput.value.trim();
+      const topicVal = topicInput.value;
       const msgVal = msgInput.value.trim();
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
@@ -1106,25 +1119,99 @@ Wait Variance vs Target =
       setErr(msgInput, 'error-message', msgVal.length >= 8 ? '' : 'Please write at least 8 characters.');
 
       if (!valid) {
-        statusEl.textContent = '';
+        setStatus('');
         return;
       }
 
-      try {
-        const existing = JSON.parse(localStorage.getItem('ibrahim_inquiries') || '[]');
-        existing.push({
-          name: nameVal,
-          topic: topicInput.value,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        localStorage.setItem('ibrahim_inquiries', JSON.stringify(existing));
-      } catch {
-        // Ignore storage restrictions
+      // Honeypot check against automated bots
+      if (honeyInput && honeyInput.value.trim()) {
+        form.reset();
+        setStatus(`✓ Message sent! Thank you, ${nameVal}.`, 'success');
+        return;
       }
 
-      form.reset();
-      statusEl.textContent = `✓ Inquiry recorded for ${nameVal}. You can also email ${EMAIL_ADDRESS} directly.`;
-      renderLog();
+      if (window.location.protocol === 'file:') {
+        setStatus(
+          `Direct email delivery requires opening this site on GitHub Pages or a local web server (not file://). You can also email ${EMAIL_ADDRESS} directly.`,
+          'warning'
+        );
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+      setStatus('Sending your message...', 'info');
+
+      try {
+        const response = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            topic: topicVal,
+            message: msgVal,
+            submitted_at: new Date().toLocaleString(),
+            _subject: `New Portfolio Inquiry: ${topicVal} — ${nameVal}`,
+            _replyto: emailVal,
+            _template: 'table'
+          })
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        const resultMessage = result && typeof result.message === 'string' ? result.message : '';
+        const isSuccess = result && (result.success === true || result.success === 'true');
+        const needsActivation = /activat/i.test(resultMessage);
+
+        if (needsActivation) {
+          setStatus(
+            `One-time setup: FormSubmit sent an activation email to ${EMAIL_ADDRESS}. Click "Activate Form" in that email once, then all future messages will arrive directly in the inbox.`,
+            'warning'
+          );
+          return;
+        }
+
+        if (!response.ok || !isSuccess) {
+          throw new Error(resultMessage || `Email service returned status ${response.status}.`);
+        }
+
+        try {
+          const existing = JSON.parse(localStorage.getItem('ibrahim_inquiries') || '[]');
+          existing.push({
+            name: nameVal,
+            topic: topicVal,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
+          localStorage.setItem('ibrahim_inquiries', JSON.stringify(existing));
+        } catch {
+          // Ignore storage restrictions
+        }
+
+        form.reset();
+        setStatus(
+          `✓ Message sent directly to ${EMAIL_ADDRESS}! Thanks for reaching out, ${nameVal}.`,
+          'success'
+        );
+        renderLog();
+      } catch (err) {
+        const detail = err && err.message ? err.message : 'Network error.';
+        setStatus(
+          `Could not send automatically (${detail}) Please try again or email ${EMAIL_ADDRESS} directly.`,
+          'error'
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Send Message';
+      }
     });
   }
 
